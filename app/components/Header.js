@@ -58,7 +58,8 @@ const Header = () => {
         <div className="lg:w-[45%] w-full max-w-md lg:max-w-none mx-auto relative">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            className="block w-full aspect-[4/5] object-cover object-[50%_35%] rounded-[2rem] border border-white/20 shadow-2xl"
+            className="block w-full object-cover object-[50%_22%] rounded-[2rem] border border-white/20 shadow-2xl"
+            style={{ aspectRatio: "5 / 6", height: "auto" }}
             alt={t("header.imageAlt")}
             src="/assets/elena-hero.webp"
             width={1008}

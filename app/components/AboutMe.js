@@ -48,7 +48,8 @@ const AboutMe = () => {
           alt={t("header.niceAlt")}
           width={960}
           height={1200}
-          className="block w-full max-w-md lg:max-w-none mx-auto aspect-[4/5] lg:aspect-auto lg:h-full object-cover object-[50%_30%] rounded-3xl border border-white/20"
+          className="block w-full max-w-md lg:max-w-none mx-auto lg:h-full object-cover object-[50%_25%] rounded-3xl border border-white/20"
+          style={{ aspectRatio: "5 / 6" }}
         />
       </div>
     </section>
