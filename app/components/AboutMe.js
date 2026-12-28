@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from "react";
-import { Card, Image } from "@nextui-org/react";
+import { Card } from "@nextui-org/react";
 import { useTranslation } from "react-i18next";
 import i18n from "i18next";
 import { SectionHeading } from "./Projects";
@@ -42,11 +42,13 @@ const AboutMe = () => {
           <h3 className="text-2xl font-bold">{t("aboutme.principleTitle")}</h3>
           <p className="text-lg lg:text-xl leading-relaxed mt-3">{t("aboutme.principle")}</p>
         </div>
-        <Image
-          isZoomed
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src="/assets/elena-nice.webp"
           alt={t("header.niceAlt")}
-          className="w-full h-full min-h-[320px] object-cover rounded-3xl border border-white/20"
+          width={960}
+          height={1200}
+          className="block w-full max-w-md lg:max-w-none mx-auto aspect-[4/5] lg:aspect-auto lg:h-full object-cover object-[50%_30%] rounded-3xl border border-white/20"
         />
       </div>
     </section>
