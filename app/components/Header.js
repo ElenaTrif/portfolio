@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from "react";
-import { Image, Chip } from "@nextui-org/react";
+import { Chip } from "@nextui-org/react";
 import { title } from "../tailwind-config";
 import { Link } from "@nextui-org/link";
 import { button as buttonStyles } from "@nextui-org/theme";
@@ -25,8 +25,8 @@ const Header = () => {
           <Chip
             variant="shadow"
             classNames={{
-              base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30 mb-6",
-              content: "drop-shadow shadow-black text-white text-xs sm:text-sm",
+              base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30 mb-6 h-auto max-w-full whitespace-normal py-1.5 px-3",
+              content: "drop-shadow shadow-black text-white text-xs sm:text-sm whitespace-normal text-center leading-snug",
             }}
           >
             {t("header.eyebrow")}
@@ -55,13 +55,14 @@ const Header = () => {
           </div>
         </div>
 
-        <div className="lg:w-[45%] w-full relative">
-          <Image
-            isZoomed
-            isBlurred
-            className="w-full aspect-[4/5] object-cover rounded-[2rem] border border-white/20 shadow-2xl"
+        <div className="lg:w-[45%] w-full max-w-md lg:max-w-none mx-auto relative">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="block w-full aspect-[4/5] object-cover object-[50%_35%] rounded-[2rem] border border-white/20 shadow-2xl"
             alt={t("header.imageAlt")}
             src="/assets/elena-hero.webp"
+            width={1008}
+            height={1260}
           />
           <div className="absolute -bottom-4 left-4 z-20 rounded-full bg-black/70 backdrop-blur px-4 py-2 text-sm border border-white/20">
             <span className="inline-block w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse" />
