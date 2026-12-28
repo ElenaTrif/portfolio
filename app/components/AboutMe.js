@@ -1,135 +1,47 @@
 'use client';
-import React, { useState, useEffect } from "react";
-import { title } from "../tailwind-config";
-import { Card, CardHeader, CardBody, Divider, Chip } from "@nextui-org/react";
+
+import React, { useEffect } from "react";
+import { Card } from "@nextui-org/react";
 import { useTranslation } from "react-i18next";
 import i18n from "i18next";
+import { SectionHeading } from "./Projects";
 
 const AboutMe = () => {
   const { t } = useTranslation();
-  const [language, setLanguage] = useState(null);
-
-  // États locaux pour chaque traduction
-  const [whoAmI, setWhoAmI] = useState("");
-  const [myPassion, setMyPassion] = useState("");
-  const [myCommitment, setMyCommitment] = useState("");
-  const [contactMe, setContactMe] = useState("");
 
   useEffect(() => {
-    // Charger la langue depuis localStorage
     const savedLanguage = localStorage.getItem("language") || "fr";
-    setLanguage(savedLanguage);
     i18n.changeLanguage(savedLanguage);
   }, []);
 
-  useEffect(() => {
-    // Mettre à jour les traductions lorsque la langue change
-    setWhoAmI(t("aboutme.whoAmI"));
-    setMyPassion(t("aboutme.myPassion"));
-    setMyCommitment(t("aboutme.myCommitment"));
-    setContactMe(t("aboutme.contactMe"));
-  }, [t, i18n.language]);
-
-  if (language === null) return null;
+  const steps = t("aboutme.steps", { returnObjects: true });
 
   return (
-    <div className="space-y-6 mt-12" id="about">
-      <h2 className={`${title({ size: "md" })} relative`}>
-        {t("aboutme.title")}
-        <span className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-b from-[#FF1CF7] to-[#b249f8]"></span>
-      </h2>
-      <br />
-      <br />
-      {/* Section 1 */}
-      <Card className="max-w-[1000px] lg:w-[50%]">
-        <CardHeader className="flex gap-3">
-          <Chip
-            variant="shadow"
-            classNames={{
-              base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
-              content: "drop-shadow shadow-black text-white",
-            }}
-          >
-            #
-          </Chip>
-          <div className="flex flex-col">
-            <h3 className={`${title({ size: "sm" })}`}>
-              {whoAmI}
-            </h3>
-          </div>
-        </CardHeader>
-        <Divider />
-        <CardBody className="flex gap-3">
-          <p dangerouslySetInnerHTML={{ __html: t("aboutme.intro") }} />
-        </CardBody>
-      </Card>
+    <section className="mt-24" id="about">
+      <SectionHeading kicker={t("aboutme.kicker")} heading={t("aboutme.title")} />
+      <p className="text-lg lg:text-xl text-default-600 leading-relaxed max-w-3xl">{t("aboutme.intro")}</p>
 
-      {/* Section 2 */}
-      <Card className="max-w-[1000px] lg:w-[50%] lg:ml-auto">
-        <CardHeader className="flex gap-3">
-          <Chip
-            variant="shadow"
-            classNames={{
-              base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
-              content: "drop-shadow shadow-black text-white",
-            }}
-          >
-            !
-          </Chip>
-          <div className="flex flex-col">
-            <h3 className={`${title({ size: "sm" })}`}>{myPassion}</h3>
-          </div>
-        </CardHeader>
-        <Divider />
-        <CardBody className="flex gap-3">
-          <p dangerouslySetInnerHTML={{ __html: t("aboutme.passion") }} />
-        </CardBody>
-      </Card>
+      <div className="grid md:grid-cols-2 gap-6 mt-10">
+        {Array.isArray(steps) &&
+          steps.map((step, index) => (
+            <Card
+              key={step.title}
+              className={`border border-white/10 bg-white/5 backdrop-blur p-6 sm:p-8 ${index % 2 === 1 ? "md:translate-y-8" : ""}`}
+            >
+              <p className="text-sm font-bold uppercase tracking-widest bg-clip-text text-transparent bg-gradient-to-b from-[#FF1CF7] to-[#b249f8]">
+                {step.period}
+              </p>
+              <h3 className="text-2xl font-bold mt-2">{step.title}</h3>
+              <p className="text-default-600 leading-relaxed mt-3">{step.text}</p>
+            </Card>
+          ))}
+      </div>
 
-      {/* Section 3 */}
-      <Card className="max-w-[1000px] lg:w-[50%]">
-        <CardHeader className="flex gap-3">
-          <Chip
-            variant="shadow"
-            classNames={{
-              base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
-              content: "drop-shadow shadow-black text-white",
-            }}
-          >
-            §
-          </Chip>
-          <div className="flex flex-col">
-            <h3 className={`${title({ size: "sm" })}`}>{myCommitment}</h3>
-          </div>
-        </CardHeader>
-        <Divider />
-        <CardBody className="flex gap-3">
-          <p dangerouslySetInnerHTML={{ __html: t("aboutme.commitment") }} />
-        </CardBody>
-      </Card>
-
-      {/* Section 4 */}
-      <Card className="max-w-[1000px] lg:w-[50%] lg:ml-auto">
-        <CardHeader className="flex gap-3">
-          <Chip
-            variant="shadow"
-            classNames={{
-              base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30",
-              content: "drop-shadow shadow-black text-white",
-            }}
-          >
-            @
-          </Chip>
-          <div className="flex flex-col">
-            <h3 className={`${title({ size: "sm" })}`}>{contactMe}</h3>
-          </div>
-        </CardHeader>
-        <Divider />
-        <CardBody className="flex gap-3">
-          <p dangerouslySetInnerHTML={{ __html: t("aboutme.contact") }} />
-        </CardBody>
-      </Card>
-    </div>
+      <div className="mt-16 md:mt-24 rounded-3xl bg-gradient-to-r from-indigo-600/40 to-pink-600/40 border border-white/15 backdrop-blur p-6 sm:p-10">
+        <h3 className="text-2xl font-bold">{t("aboutme.principleTitle")}</h3>
+        <p className="text-lg lg:text-xl leading-relaxed mt-3 max-w-3xl">{t("aboutme.principle")}</p>
+      </div>
+    </section>
   );
 };
 

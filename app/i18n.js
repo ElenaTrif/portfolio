@@ -1,214 +1,426 @@
-import i18n from "i18next"; // Importer i18next
-import { initReactI18next } from "react-i18next"; // Intégration avec React
-import LanguageDetector from "i18next-browser-languagedetector"; // Détection de la langue
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
 
-// Traductions
 const resources = {
   fr: {
     translation: {
       navbar: {
-        about: "À propos de moi",
+        about: "Parcours",
         portfolio: "Projets",
+        services: "Services",
         formation: "Formation",
         skills: "Compétences",
         contact: "Contact",
       },
+      header: {
+        eyebrow: "Elena Novikova · Nice, et en ligne partout où l'on parle français ou russe",
+        title1: "Je fais des sites pour les gens qui vivent ",
+        title2: "entre deux langues.",
+        subtitle:
+          "Développeuse front-end et professeure de français. Je sais ce que c'est d'arriver quelque part et de ne pas comprendre un formulaire, un menu, un bouton. Alors je construis des interfaces claires, en français et en russe, qu'on comprend du premier coup — même un dimanche soir, sur un téléphone, entre deux démarches.",
+        projectsButton: "Voir Voilon, mon produit",
+        contactButton: "Discuter d'un projet",
+        imageAlt: "Illustration d'un bureau la nuit, entre écrans et lumière violette",
+        badge: "En production, pas en maquette",
+        stats: [
+          { value: "170+", label: "leçons Voilon en ligne" },
+          { value: "A0 → C2", label: "un parcours complet" },
+          { value: "FR · RU", label: "deux langues, sans traduction mot à mot" },
+          { value: "Nice", label: "et en remote, où que vous soyez" },
+        ],
+      },
       aboutme: {
-        title: "À propos de moi",
-        whoAmI: "Qui je suis",
-        myPassion: "Mes intérêts professionnels",
-        myCommitment: "Mon approche et mon expérience",
-        contactMe: "Contactez-moi",
-        intro: "Je m'appelle Elena, une développeuse web freelance spécialisée dans la création de sites web modernes et d'applications fonctionnelles. Je travaille à distance en France et en Russie pour des projets sur mesure. Mon approche repose sur la rigueur, la créativité et l’attention aux détails.",
-        passion: "Avec une maîtrise de <span class='text-yellow-500 font-bold'>React</span>, <span class='text-yellow-500 font-bold'>Next.js</span>, <span class='text-yellow-500 font-bold'>Redux</span>, ainsi que des outils comme <span class='text-yellow-500 font-bold'>Tailwind CSS</span>, <span class='text-yellow-500 font-bold'>Material UI</span>, je transforme vos idées en produits numériques de haute qualité. Mes compétences en intégration <span class='text-yellow-500 font-bold'>HTML/SCSS/JavaScript</span> et en optimisation <span class='text-yellow-500 font-bold'>SEO</span> garantissent des sites rapides, fonctionnels et bien référencés.",
-        commitment: "Mon parcours inclut la maîtrise de la création de designs adaptatifs pour garantir une expérience utilisateur parfaite sur tous les écrans. J'adore explorer de nouvelles technologies, comme <span class='text-orange-500 font-bold'>Postman</span>, <span class='text-orange-500 font-bold'>Swagger</span>, ou encore des méthodologies modernes de gestion de projet. En complément, je propose la création de comptes professionnels Google (<span class='text-orange-500 font-bold'>Google Business Profile</span>) pour assurer la présence de votre entreprise sur Google, Google Maps, et les recherches locales.",
-        contact: "Si vous êtes intéressé par un projet web passionnant ou si vous souhaitez simplement discuter de vos idées. N'hésitez pas à me contacter, je reste accessible à tout moment pour répondre à vos besoins."
+        kicker: "Parcours",
+        title: "Pas une ligne droite. Et c'est tant mieux.",
+        intro:
+          "La plupart des développeurs commencent par le code. Moi, j'ai commencé par expliquer le subjonctif à des gens qui venaient d'arriver en France. Ça change la façon de construire un site : on pense d'abord à la personne perdue devant l'écran, ensuite seulement aux jolis boutons.",
+        steps: [
+          {
+            period: "D'abord",
+            title: "Enseigner le français",
+            text: "Professeure pour russophones, enfants et adultes : école, DELF, citoyenneté, vie quotidienne. J'y ai appris à découper ce qui est compliqué en morceaux qu'on peut avaler — exactement ce qu'un bon site doit faire.",
+          },
+          {
+            period: "2023 — 2024",
+            title: "Apprendre le métier, pour de vrai",
+            text: "Formation Intégrateur développeur web chez OpenClassrooms, titre professionnel de niveau 5. Douze projets, des maquettes Figma à une application bancaire en React et Redux. Ils sont plus bas, étiquetés honnêtement comme projets de formation.",
+          },
+          {
+            period: "Ensuite",
+            title: "Des sites pour de vrais clients",
+            text: "Un institut de beauté qui avait besoin de rendez-vous en ligne et d'être trouvé sur Google. Pas de grande théorie : des pages claires, un bouton qui marche, et des clientes qui réservent sans téléphoner.",
+          },
+          {
+            period: "Aujourd'hui",
+            title: "Voilon, mon propre produit",
+            text: "J'ai fondé et je construis Voilon, une plateforme bilingue pour apprendre le français : pédagogie, contenu, design, code, déploiement. Quand quelque chose casse, c'est mon téléphone qui sonne — c'est la meilleure école.",
+          },
+        ],
+        principleTitle: "Mon test préféré",
+        principle:
+          "Est-ce qu'une élève qui débute, fatiguée, sur son téléphone, comprend cette page sans m'appeler ? Si oui, on peut publier. Si non, ce n'est pas elle le problème — c'est la page.",
       },
       projects: {
-        title: "Mes projets",
+        kicker: "Projets",
+        title: "Ce que j'ai construit, et pourquoi",
+        featuredLabel: "Projet phare · mon produit",
+        voilonTitle: "Voilon — le français, naturellement",
+        voilonTagline: "Mon produit, pas un exercice.",
+        voilonProblemTitle: "Le problème",
+        voilonProblem:
+          "Mes élèves russophones étaient coincés entre une grammaire française expliquée… en français, et des applis qui traduisent mot à mot sans jamais expliquer pourquoi « je voudrais » n'est pas « donnez-moi ».",
+        voilonBuiltTitle: "Ce que j'ai construit",
+        voilonBuilt:
+          "Une plateforme bilingue A0–C2 : 170+ leçons en ligne, grammaire avec tableaux « de quoi c'est composé », vocabulaire, dictées, boutons Écouter qui parlent vraiment sur téléphone, comptes utilisateurs et progression sauvegardée, parcours de pratique DELF et préparation au collège.",
+        voilonRoleTitle: "Mon rôle",
+        voilonRole:
+          "Fondatrice : pédagogie, contenu des leçons, design, code et mise en ligne. Je relis chaque version, je teste sur un vrai téléphone, et je corrige ce que mes élèves me signalent.",
+        voilonButton: "Ouvrir Voilon",
+        voilonMockLesson: "Leçon · Je voudrais un café",
+        voilonMockFr: "Bonjour Madame, je voudrais un café allongé, s'il vous plaît.",
+        voilonMockRu: "Здравствуйте! Я хотел бы американо, пожалуйста.",
+        voilonMockWhy: "Pourquoi pas « donnez-moi » ? En France, ça sonne comme un ordre.",
+        voilonMockListen: "Écouter",
+        clientLabel: "Client",
         svetlanaTitle: "Svetlana Studio",
-        svetlanaDesc: "Un site élégant en Next.js pour un institut de beauté.",
+        svetlanaDesc:
+          "Site d'un institut de beauté : prestations lisibles, prise de rendez-vous intégrée via Setmore, référencement local pour être trouvée par les clientes du quartier, pas seulement par Google.",
         svetlanaAlt: "Aperçu du site Svetlana Studio",
-        svetlanaModalTitle: "Projet Svetlana Studio",
-        svetlanaModalDesc: "Ce projet consistait à concevoir et développer un site web entièrement responsive et optimisé pour le SEO pour Svetlana Studio avec Next.js. Le site inclut une fonctionnalité de prise de rendez-vous intégrée via Setmore.",
-        argentBankTitle: "Argent Bank",
-        argentBankDesc: "Mise en place d'une application bancaire avec React et Redux.",
-        argentBankAlt: "Un verre transparent avec des monnaies d'où pousse une plante verte.",
-        argentBankModalTitle: "Projet Argent Bank (c'est un projet de formation)",
-        argentBankModalDesc: "Développement front-end d'une application bancaire en utilisant React et Redux, avec une API.",
-        kasaTitle: "Kasa",
-        kasaDesc: "Application de location de logements avec React.",
-        kasaAlt: "Un appartement moderne.",
-        kasaModalTitle: "Projet Kasa (c'est un projet de formation)",
-        kasaModalDesc: "Application de location de logements utilisant React pour la gestion des réservations.",
-        sophieBluelTitle: "Sophie Bluel",
-        sophieBluelDesc: "Portfolio pour une architecte, créé avec JavaScript et NodeJs.",
-        sophieBluelAlt: "Portfolio d'architecte.",
-        sophieBluelModalTitle: "Projet Sophie Bluel (c'est un projet de formation)",
-        sophieBluelModalDesc: "Portfolio d'une architecte optimisé avec JavaScript et NodeJs.",
-        ohmyfoodTitle: "OhMyFood",
-        ohmyfoodDesc: "Création d'un site de commande de plats avec HTML, CSS et SASS.",
-        ohmyfoodAlt: "Image de plats.",
-        ohmyfoodModalTitle: "Projet OhMyFood (c'est un projet de formation)",
-        ohmyfoodModalDesc: "Un projet de site de commande de plats en ligne avec des technologies de base.",
-        printItTitle: "Print It",
-        printItDesc: "Site de personnalisation de t-shirts.",
-        printItAlt: "Image de t-shirts imprimés.",
-        printItModalTitle: "Projet Print It (c'est un projet de formation)",
-        printItModalDesc: "Développement d'un site permettant de créer des designs personnalisés pour des t-shirts.",
-        ninaCarducciTitle: "Portfolio Nina Carducci",
-        ninaCarducciDesc: "Portfolio d'architecte optimisé pour le SEO.",
-        ninaCarducciAlt: "Image d'un portfolio d'architecte.",
-        ninaCarducciModalTitle: "Projet Nina Carducci (c'est un projet de formation)",
-        ninaCarducciModalDesc: "Création d'un portfolio professionnel optimisé pour le SEO.",
-        close: "Fermer",
-        github: "Voir sur GitHub",
+        archiveTitle: "Là où j'ai appris",
+        archiveText:
+          "Projets de formation OpenClassrooms. Je les garde visibles parce qu'ils montrent le chemin — mais je ne les déguise pas en missions clients.",
+        formationBadge: "Formation",
+        github: "Code sur GitHub",
         demoSite: "Voir le site",
-        codeSource: "Code Source" // Ajout du texte pour le bouton "Code Source"
+        items: [
+          {
+            title: "Kasa",
+            desc: "Location de logements en React : fiches, carrousel, accordéons, à partir d'une maquette Figma.",
+            tech: "React · Sass · Figma",
+            githubLink: "https://github.com/ElenaTrif/kasa",
+          },
+          {
+            title: "Argent Bank",
+            desc: "Front d'une application bancaire : connexion, profil modifiable, API documentée avec Swagger.",
+            tech: "React · Redux · API",
+            githubLink: "https://github.com/ElenaTrif/ArgentBank",
+          },
+          {
+            title: "Sophie Bluel",
+            desc: "Portfolio d'architecte en JavaScript pur : filtres, modale d'ajout de projets, connexion admin.",
+            tech: "JavaScript · Node.js",
+            githubLink: "https://github.com/ElenaTrif/Portfolio-architecte-sophie-bluel",
+          },
+          {
+            title: "Nina Carducci",
+            desc: "Portfolio de photographe optimisé : SEO, accessibilité et performances passés au crible de Lighthouse.",
+            tech: "SEO · Lighthouse · Accessibilité",
+            githubLink: "https://github.com/ElenaTrif/ninacarducci",
+          },
+          {
+            title: "OhMyFood",
+            desc: "Menus de restaurants en HTML et Sass, animations CSS soignées, pensée mobile d'abord.",
+            tech: "HTML · Sass · Animations",
+            githubLink: "https://github.com/ElenaTrif/ohmyfood",
+          },
+          {
+            title: "Print It",
+            desc: "Site d'imprimerie avec carrousel JavaScript : bannières qui défilent, points de navigation, flèches.",
+            tech: "JavaScript · HTML · CSS",
+            githubLink: "https://github.com/ElenaTrif/print-it",
+            websiteLink: "https://print-it-two.vercel.app",
+          },
+        ],
       },
-      header: {
-        imageAlt1: "Portrait de Novikova Elena",
-        imageAlt2: "Ordinateur sur la table, les mains tapent sur le clavier",
-        title: {
-          part1: "Transformez",
-          part2: "vos idées",
-          part3: "en réalité digitale.",
-        },
-        subtitle: "L'art du développement web, à votre service.",
-        projectsButton: "Mes projets",
-        githubButton: "GitHub",
+      services: {
+        kicker: "Services",
+        title: "Ce que je peux faire pour vous",
+        items: [
+          {
+            title: "Un site vitrine qui parle à vos clients",
+            text: "En français, en russe, ou les deux. Pour instituts, professeurs, artisans et petites entreprises à Nice et ailleurs : prestations, rendez-vous, fiche Google et Maps, et des textes relus dans les deux langues — pas traduits mot à mot par une machine.",
+            points: ["Pages services claires", "Rendez-vous en ligne", "Google Business Profile"],
+          },
+          {
+            title: "Une plateforme, des cours, un espace membre",
+            text: "Leçons, comptes utilisateurs, progression, audio, exercices qui se corrigent tout seuls. Ce que j'ai construit pour Voilon, je peux le construire pour votre formation — avec la pédagogie en plus du code.",
+            points: ["Comptes et progression", "Audio et exercices", "Contenu bilingue FR / RU"],
+          },
+          {
+            title: "Une refonte sans tout casser",
+            text: "Site lent, illisible sur mobile, invisible sur Google ? Je fais un audit honnête, on garde ce qui marche, on refait le reste. Vitesse, accessibilité, référencement technique — et un site que vous osez enfin envoyer à vos clients.",
+            points: ["Audit honnête d'abord", "Mobile et vitesse", "SEO technique"],
+          },
+        ],
+        processTitle: "Comment on travaille ensemble",
+        process: [
+          { title: "On parle", text: "30 minutes, en français ou en russe. Vous m'expliquez votre activité, je pose des questions bêtes — ce sont souvent les bonnes." },
+          { title: "Je propose", text: "Une maquette, un périmètre clair et un prix fixe. Pas de surprise à la fin, pas de « ça dépend » éternel." },
+          { title: "Vous voyez avancer", text: "Un lien de prévisualisation dès le début. Vous cliquez, vous commentez, j'ajuste. On ne découvre pas le site le jour de la livraison." },
+          { title: "Mise en ligne, et après", text: "Je publie, je vérifie sur un vrai téléphone, et je vous montre comment modifier vos textes. Vous n'êtes pas prisonnier de votre site." },
+        ],
       },
       formation: {
         integrateur: "Intégrateur développeur web",
-        openclassroomsAlt: "Logo Openclassrooms",
-        openclassrooms: "Openclassrooms",
-        description: "Formation en ligne, Titre professionnel niveau 5.",
-        dates: "Juil, 2023 - Mai, 2024",
+        openclassroomsAlt: "Logo OpenClassrooms",
+        openclassrooms: "OpenClassrooms",
+        description: "Formation en ligne, titre professionnel de niveau 5. Cliquez pour voir le diplôme.",
+        dates: "Juillet 2023 — mai 2024",
       },
       skills: {
-        title: "Compétences", // Ajout de la traduction pour le titre des compétences
+        kicker: "Compétences",
+        title: "Mes outils, par usage — pas par logo",
+        groups: [
+          {
+            title: "Construire l'interface",
+            text: "React, Next.js, JavaScript, HTML, CSS, Sass, Tailwind CSS, NextUI. Des pages rapides, lisibles sur un petit téléphone comme sur un grand écran.",
+          },
+          {
+            title: "Faire vivre un produit",
+            text: "Supabase (comptes, base de données, règles d'accès), Vercel, GitHub et pull requests relues avant publication. C'est la pile qui fait tourner Voilon tous les jours.",
+          },
+          {
+            title: "Contenu et pédagogie",
+            text: "Sites bilingues FR / RU avec i18n, SEO technique et local, accessibilité, audio Web Speech pour les boutons Écouter, et des textes écrits pour des humains fatigués — pas pour des robots.",
+          },
+          {
+            title: "Travailler proprement",
+            text: "Figma pour les maquettes, Postman et Swagger pour les API, Redux quand l'état devient sérieux, Node.js et MongoDB côté coulisses.",
+          },
+        ],
       },
       contact: {
-        title: "Contactez-moi",
-        whatsapp: "Envoyer un message sur WhatsApp",
-        telegram: "Envoyer un message sur Telegram"
+        kicker: "Contact",
+        title: "Un site à faire, à refaire, ou juste une question ?",
+        text: "Écrivez-moi en français ou en russe, comme vous êtes le plus à l'aise. Dites-moi en deux phrases ce que vous faites et ce qui vous bloque — je réponds personnellement, pas un robot, pas un formulaire qui part dans le vide.",
+        whatsapp: "WhatsApp",
+        telegram: "Telegram",
+        email: "Email",
+        github: "GitHub",
       },
       footer: {
-        rightsReserved: "Tous droits réservés."
+        rightsReserved: "Tous droits réservés.",
+        made: "Conçu et codé à Nice, entre deux leçons de français.",
       },
-    }
+    },
   },
   ru: {
     translation: {
       navbar: {
-        about: "О себе",
+        about: "Мой путь",
         portfolio: "Проекты",
+        services: "Услуги",
         formation: "Образование",
         skills: "Навыки",
         contact: "Контакты",
       },
+      header: {
+        eyebrow: "Елена Новикова · Ницца, и онлайн — везде, где говорят по-французски или по-русски",
+        title1: "Я делаю сайты для людей, которые живут ",
+        title2: "между двумя языками.",
+        subtitle:
+          "Фронтенд-разработчик и преподаватель французского. Я знаю, каково это — приехать в новую страну и не понимать формуляр, меню, кнопку. Поэтому я делаю понятные интерфейсы на французском и русском, в которых разбираются с первого раза — даже в воскресенье вечером, с телефона, между делами в администрации.",
+        projectsButton: "Посмотреть Voilon — мой продукт",
+        contactButton: "Обсудить проект",
+        imageAlt: "Иллюстрация: ночной рабочий стол, экраны и фиолетовый свет",
+        badge: "Работает в проде, а не в макете",
+        stats: [
+          { value: "170+", label: "уроков Voilon уже онлайн" },
+          { value: "A0 → C2", label: "полный путь по уровням" },
+          { value: "FR · RU", label: "два языка, без дословного перевода" },
+          { value: "Ницца", label: "и удалённо, где бы вы ни были" },
+        ],
+      },
       aboutme: {
-        title: "О себе",
-        whoAmI: "Кто я",
-        myPassion: "Мои профессиональные интересы",
-        myCommitment: "Мой подход и опыт",
-        contactMe: "Как со мной связаться",
-        intro: "Меня зовут Елена, я веб-разработчик-фрилансер, специализирующийся на создании современных сайтов и функциональных приложений. Я работаю удаленно с клиентами из Франции и России, реализуя индивидуальные проекты на заказ. Мой подход основан на профессионализме, творческом подходе и внимании к мельчайшим деталям.",
-        passion: "Обладая опытом работы с <span class='text-yellow-500 font-bold'>React</span>, <span class='text-yellow-500 font-bold'>Next.js</span>, <span class='text-yellow-500 font-bold'>Redux</span>, а также такими инструментами, как <span class='text-yellow-500 font-bold'>Tailwind CSS</span>, <span class='text-yellow-500 font-bold'>Material UI</span>, я превращаю ваши идеи в высококачественные цифровые продукты. Мои навыки включают интеграцию <span class='text-yellow-500 font-bold'>HTML, SCSS, JavaScript</span>, а также профессиональную <span class='text-yellow-500 font-bold'>SEO</span>-оптимизацию, что гарантирует создание быстрых, функциональных и хорошо индексируемых сайтов.",
-        commitment: "Мой опыт охватывает разработку адаптивного дизайна, обеспечивающего комфортное использование сайта на всех типах устройств. Я активно изучаю новые технологии, такие как <span class='text-orange-500 font-bold'>Postman</span>, <span class='text-orange-500 font-bold'>Swagger</span>, а также современные методологии управления проектами. Кроме того, я предлагаю услуги по созданию профессиональных аккаунтов Google (<span class='text-orange-500 font-bold'>Google Business Profile</span>), чтобы ваш бизнес стал видимым в поисковой системе Google, на Google Maps и в локальных запросах.",
-        contact: "Если вас интересует захватывающий веб-проект или вы хотите обсудить свои идеи, я всегда готова к диалогу. Обращайтесь в любое удобное для вас время — я на связи и готова помочь в реализации ваших целей."
+        kicker: "Мой путь",
+        title: "Не по прямой. И слава богу.",
+        intro:
+          "Большинство разработчиков начинают с кода. Я начала с того, что объясняла subjonctif людям, которые только что приехали во Францию. Это меняет подход к сайтам: сначала думаешь о человеке, который растерялся перед экраном, и только потом — о красивых кнопках.",
+        steps: [
+          {
+            period: "Сначала",
+            title: "Учить французскому",
+            text: "Преподаватель для русскоязычных, детей и взрослых: школа, DELF, гражданство, обычная жизнь. Там я научилась резать сложное на кусочки, которые можно проглотить, — ровно то, что должен делать хороший сайт.",
+          },
+          {
+            period: "2023 — 2024",
+            title: "Освоить профессию по-настоящему",
+            text: "Обучение Intégrateur développeur web в OpenClassrooms, профессиональный диплом уровня 5. Двенадцать проектов — от макетов Figma до банковского приложения на React и Redux. Они ниже, честно помечены как учебные.",
+          },
+          {
+            period: "Потом",
+            title: "Сайты для настоящих клиентов",
+            text: "Институт красоты, которому нужны были онлайн-запись и видимость в Google. Никакой большой теории: понятные страницы, работающая кнопка — и клиентки записываются, не звоня.",
+          },
+          {
+            period: "Сейчас",
+            title: "Voilon — мой собственный продукт",
+            text: "Я основала и строю Voilon, двуязычную платформу французского: методика, содержание, дизайн, код, публикация. Когда что-то ломается, звонят мне — лучшая школа из возможных.",
+          },
+        ],
+        principleTitle: "Мой любимый тест",
+        principle:
+          "Поймёт ли эту страницу начинающая ученица, уставшая, с телефона, не звоня мне? Если да — публикуем. Если нет, проблема не в ней. Проблема в странице.",
       },
       projects: {
-        title: "Мои проекты",
+        kicker: "Проекты",
+        title: "Что я построила — и зачем",
+        featuredLabel: "Главный проект · мой продукт",
+        voilonTitle: "Voilon — французский естественно",
+        voilonTagline: "Мой продукт, а не учебное задание.",
+        voilonProblemTitle: "Проблема",
+        voilonProblem:
+          "Мои русскоязычные ученики застревали между французской грамматикой, объяснённой… по-французски, и приложениями, которые переводят дословно и никогда не объясняют, почему «je voudrais» — это не «donnez-moi».",
+        voilonBuiltTitle: "Что я построила",
+        voilonBuilt:
+          "Двуязычную платформу A0–C2: 170+ уроков онлайн, грамматику с таблицами «из чего состоит», словарь, диктанты, кнопки Écouter, которые действительно звучат на телефоне, аккаунты и сохраняемый прогресс, треки практики DELF и подготовку к collège.",
+        voilonRoleTitle: "Моя роль",
+        voilonRole:
+          "Основатель: методика, содержание уроков, дизайн, код и публикация. Я проверяю каждую версию, тестирую на настоящем телефоне и исправляю то, о чём пишут ученики.",
+        voilonButton: "Открыть Voilon",
+        voilonMockLesson: "Урок · Je voudrais un café",
+        voilonMockFr: "Bonjour Madame, je voudrais un café allongé, s'il vous plaît.",
+        voilonMockRu: "Здравствуйте! Я хотел бы американо, пожалуйста.",
+        voilonMockWhy: "Почему не «donnez-moi»? Во Франции это звучит как приказ.",
+        voilonMockListen: "Écouter",
+        clientLabel: "Клиент",
         svetlanaTitle: "Svetlana Studio",
-        svetlanaDesc: "Элегантный сайт на Next.js для института красоты.",
+        svetlanaDesc:
+          "Сайт института красоты: понятные услуги, онлайн-запись через Setmore и локальное продвижение, чтобы находили клиентки из района, а не только Google.",
         svetlanaAlt: "Превью сайта Svetlana Studio",
-        svetlanaModalTitle: "Проект Svetlana Studio",
-        svetlanaModalDesc: "Этот проект включал разработку полностью адаптивного и SEO-оптимизированного сайта для Svetlana Studio с использованием Next.js. Сайт включает функцию записи на прием через Setmore.",
-        argentBankTitle: "Argent Bank",
-        argentBankDesc: "Разработка банковского приложения с использованием React и Redux.",
-        argentBankAlt: "Прозрачный стакан с монетами, из которых растет зеленое растение.",
-        argentBankModalTitle: "Проект Argent Bank (учебный проект)",
-        argentBankModalDesc: "Фронтенд-разработка банковского приложения с использованием React и Redux, с API.",
-        kasaTitle: "Kasa",
-        kasaDesc: "Приложение для аренды жилья с использованием React.",
-        kasaAlt: "Современная квартира.",
-        kasaModalTitle: "Проект Kasa (учебный проект)",
-        kasaModalDesc: "Приложение для аренды жилья с использованием React для управления бронированиями.",
-        sophieBluelTitle: "Sophie Bluel",
-        sophieBluelDesc: "Портфолио архитектора, созданное с использованием JavaScript и NodeJs.",
-        sophieBluelAlt: "Портфолио архитектора.",
-        sophieBluelModalTitle: "Проект Sophie Bluel (учебный проект)",
-        sophieBluelModalDesc: "Портфолио архитектора, оптимизированное с использованием JavaScript и NodeJs.",
-        ohmyfoodTitle: "OhMyFood",
-        ohmyfoodDesc: "Создание сайта для заказа еды с использованием HTML, CSS и SASS.",
-        ohmyfoodAlt: "Изображение блюд.",
-        ohmyfoodModalTitle: "Проект OhMyFood (учебный проект)",
-        ohmyfoodModalDesc: "Проект сайта для заказа еды с использованием базовых технологий.",
-        printItTitle: "Print It",
-        printItDesc: "Сайт для персонализации футболок.",
-        printItAlt: "Изображение футболок с принтами.",
-        printItModalTitle: "Проект Print It (учебный проект)",
-        printItModalDesc: "Разработка сайта для создания персонализированных дизайнов для футболок.",
-        ninaCarducciTitle: "Портфолио Nina Carducci",
-        ninaCarducciDesc: "Портфолио архитектора, оптимизированное для SEO.",
-        ninaCarducciAlt: "Изображение портфолио архитектора.",
-        ninaCarducciModalTitle: "Проект Nina Carducci (учебный проект)",
-        ninaCarducciModalDesc: "Создание профессионального портфолио, оптимизированного для SEO.",
-        close: "Закрыть",
-        github: "Посмотреть на GitHub",
+        archiveTitle: "Там, где я училась",
+        archiveText:
+          "Учебные проекты OpenClassrooms. Оставляю их видимыми — они показывают путь. Но не выдаю их за клиентские заказы.",
+        formationBadge: "Учебный проект",
+        github: "Код на GitHub",
         demoSite: "Посмотреть сайт",
-        codeSource: "Исходный код" // Traduction en russe pour "Code Source"
+        items: [
+          {
+            title: "Kasa",
+            desc: "Аренда жилья на React: карточки, карусель, аккордеоны — по макету Figma.",
+            tech: "React · Sass · Figma",
+            githubLink: "https://github.com/ElenaTrif/kasa",
+          },
+          {
+            title: "Argent Bank",
+            desc: "Фронтенд банковского приложения: вход, редактируемый профиль, API с документацией Swagger.",
+            tech: "React · Redux · API",
+            githubLink: "https://github.com/ElenaTrif/ArgentBank",
+          },
+          {
+            title: "Sophie Bluel",
+            desc: "Портфолио архитектора на чистом JavaScript: фильтры, модальное окно добавления работ, вход администратора.",
+            tech: "JavaScript · Node.js",
+            githubLink: "https://github.com/ElenaTrif/Portfolio-architecte-sophie-bluel",
+          },
+          {
+            title: "Nina Carducci",
+            desc: "Портфолио фотографа после оптимизации: SEO, доступность и скорость под лупой Lighthouse.",
+            tech: "SEO · Lighthouse · Доступность",
+            githubLink: "https://github.com/ElenaTrif/ninacarducci",
+          },
+          {
+            title: "OhMyFood",
+            desc: "Меню ресторанов на HTML и Sass, аккуратные CSS-анимации, сначала мобильная версия.",
+            tech: "HTML · Sass · Анимации",
+            githubLink: "https://github.com/ElenaTrif/ohmyfood",
+          },
+          {
+            title: "Print It",
+            desc: "Сайт типографии с каруселью на JavaScript: листающиеся баннеры, точки навигации, стрелки.",
+            tech: "JavaScript · HTML · CSS",
+            githubLink: "https://github.com/ElenaTrif/print-it",
+            websiteLink: "https://print-it-two.vercel.app",
+          },
+        ],
       },
-      header: {
-        imageAlt1: "Портрет Елены Новиковой",
-        imageAlt2: "Компьютер на столе, руки печатают на клавиатуре",
-        title: {
-          part1: "Преобразите",
-          part2: "свои идеи",
-          part3: "в цифровую реальность.",
-        },
-        subtitle: "Искусство веб-разработки к вашим услугам.",
-        projectsButton: "Мои проекты",
-        githubButton: "GitHub",
+      services: {
+        kicker: "Услуги",
+        title: "Что я могу сделать для вас",
+        items: [
+          {
+            title: "Сайт-визитка, который говорит с вашими клиентами",
+            text: "По-французски, по-русски или на двух языках. Для салонов, преподавателей, мастеров и малого бизнеса в Ницце и не только: услуги, онлайн-запись, карточка Google и карты, а тексты вычитаны на обоих языках — не переведены машиной дословно.",
+            points: ["Понятные страницы услуг", "Онлайн-запись", "Google Business Profile"],
+          },
+          {
+            title: "Платформа, курсы, личный кабинет",
+            text: "Уроки, аккаунты, прогресс, аудио, упражнения с автопроверкой. То, что я построила для Voilon, могу построить для вашего обучения — с методикой в придачу к коду.",
+            points: ["Аккаунты и прогресс", "Аудио и упражнения", "Контент FR / RU"],
+          },
+          {
+            title: "Переделка без «всё снести»",
+            text: "Сайт медленный, на телефоне нечитаемый, в Google невидимый? Сначала честный аудит: оставляем то, что работает, переделываем остальное. Скорость, доступность, техническое SEO — и сайт, который наконец не стыдно отправить клиентам.",
+            points: ["Сначала честный аудит", "Мобильная версия и скорость", "Техническое SEO"],
+          },
+        ],
+        processTitle: "Как мы работаем вместе",
+        process: [
+          { title: "Разговариваем", text: "30 минут, по-французски или по-русски. Вы рассказываете о своём деле, я задаю глупые вопросы — они обычно самые нужные." },
+          { title: "Я предлагаю", text: "Макет, понятный объём работ и фиксированная цена. Без сюрпризов в конце и вечного «это зависит»." },
+          { title: "Вы видите процесс", text: "Ссылка на предпросмотр с самого начала. Вы кликаете, комментируете, я поправляю. Сайт не становится сюрпризом в день сдачи." },
+          { title: "Публикация — и дальше", text: "Публикую, проверяю на настоящем телефоне и показываю, как менять тексты самому. Вы не заложник собственного сайта." },
+        ],
       },
       formation: {
-        integrateur: "Разработчик веб-приложений",
-        openclassroomsAlt: "Логотип Openclassrooms",
-        openclassrooms: "Openclassrooms",
-        description: "Онлайн-обучение, профессиональный сертификат уровня 5.",
-        dates: "Июль 2023 - Май 2024",
+        integrateur: "Разработчик веб-интерфейсов",
+        openclassroomsAlt: "Логотип OpenClassrooms",
+        openclassrooms: "OpenClassrooms",
+        description: "Онлайн-обучение, профессиональный диплом уровня 5. Нажмите, чтобы посмотреть диплом.",
+        dates: "Июль 2023 — май 2024",
       },
       skills: {
-        title: "Навыки", // Traduction en russe pour le titre des compétences
+        kicker: "Навыки",
+        title: "Мои инструменты — по задачам, а не по логотипам",
+        groups: [
+          {
+            title: "Собирать интерфейс",
+            text: "React, Next.js, JavaScript, HTML, CSS, Sass, Tailwind CSS, NextUI. Быстрые страницы, читаемые и на маленьком телефоне, и на большом экране.",
+          },
+          {
+            title: "Держать продукт живым",
+            text: "Supabase (аккаунты, база данных, правила доступа), Vercel, GitHub и проверка pull request перед публикацией. Именно на этом каждый день работает Voilon.",
+          },
+          {
+            title: "Контент и методика",
+            text: "Двуязычные сайты FR / RU на i18n, техническое и локальное SEO, доступность, аудио Web Speech для кнопок Écouter и тексты для уставших людей — а не для роботов.",
+          },
+          {
+            title: "Работать аккуратно",
+            text: "Figma для макетов, Postman и Swagger для API, Redux, когда состояние становится серьёзным, Node.js и MongoDB за кулисами.",
+          },
+        ],
       },
       contact: {
-        title: "Свяжитесь со мной",
-        whatsapp: "Отправить сообщение через WhatsApp",
-        telegram: "Отправить сообщение через Telegram"
+        kicker: "Контакты",
+        title: "Нужен сайт, переделка — или просто вопрос?",
+        text: "Напишите по-французски или по-русски, как вам удобнее. Пара фраз о том, чем вы занимаетесь и что мешает, — отвечу лично я, а не робот и не форма, уходящая в пустоту.",
+        whatsapp: "WhatsApp",
+        telegram: "Telegram",
+        email: "Email",
+        github: "GitHub",
       },
       footer: {
-        rightsReserved: "Все права защищены."
+        rightsReserved: "Все права защищены.",
+        made: "Придумано и написано в Ницце, между уроками французского.",
       },
-    }
-  }
+    },
+  },
 };
 
-// Initialisation de i18n
 i18n
-  .use(LanguageDetector) // Détection automatique de la langue
-  .use(initReactI18next) // Intégration avec React
+  .use(LanguageDetector)
+  .use(initReactI18next)
   .init({
-    resources, // Ressources de traduction
-    fallbackLng: "fr", // Langue par défaut
+    resources,
+    fallbackLng: "fr",
     lng: "fr",
-    interpolation: {
-      escapeValue: false, // React échappe déjà les valeurs par défaut
-    },
+    interpolation: { escapeValue: false },
     detection: {
-      order: ["querystring", "cookie", "localStorage", "navigator", "htmlTag"], // Priorité de détection
-      caches: ["localStorage", "cookie"], // Où stocker la préférence
+      order: ["querystring", "cookie", "localStorage", "navigator", "htmlTag"],
+      caches: ["localStorage", "cookie"],
     },
   });
 
-export default i18n; // Exporter i18n pour l'utiliser partout
+export default i18n;
