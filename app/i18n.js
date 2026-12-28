@@ -21,7 +21,8 @@ const resources = {
           "Développeuse front-end et professeure de français. Je sais ce que c'est d'arriver quelque part et de ne pas comprendre un formulaire, un menu, un bouton. Alors je construis des interfaces claires, en français et en russe, qu'on comprend du premier coup — même un dimanche soir, sur un téléphone, entre deux démarches.",
         projectsButton: "Voir Voilon, mon produit",
         contactButton: "Discuter d'un projet",
-        imageAlt: "Illustration d'un bureau la nuit, entre écrans et lumière violette",
+        imageAlt: "Elena Novikova à Londres, écharpe rouge, Big Ben et la Tamise derrière elle",
+        niceAlt: "Elena Novikova au-dessus de Nice, la ville et la mer derrière elle",
         badge: "En production, pas en maquette",
         stats: [
           { value: "170+", label: "leçons Voilon en ligne" },
@@ -223,7 +224,8 @@ const resources = {
           "Фронтенд-разработчик и преподаватель французского. Я знаю, каково это — приехать в новую страну и не понимать формуляр, меню, кнопку. Поэтому я делаю понятные интерфейсы на французском и русском, в которых разбираются с первого раза — даже в воскресенье вечером, с телефона, между делами в администрации.",
         projectsButton: "Посмотреть Voilon — мой продукт",
         contactButton: "Обсудить проект",
-        imageAlt: "Иллюстрация: ночной рабочий стол, экраны и фиолетовый свет",
+        imageAlt: "Елена Новикова в Лондоне, красный шарф, за спиной Биг-Бен и Темза",
+        niceAlt: "Елена Новикова над Ниццей, за спиной город и море",
         badge: "Работает в проде, а не в макете",
         stats: [
           { value: "170+", label: "уроков Voilon уже онлайн" },

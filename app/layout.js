@@ -32,9 +32,9 @@ export const metadata = {
     siteName: "NovikovaWeb",
     images: [
       {
-        url: "/assets/me2.webp",
-        width: 1792,
-        height: 1024,
+        url: "/assets/elena-og.jpg",
+        width: 1200,
+        height: 630,
         alt: "NovikovaWeb — Elena Novikova, développeuse web à Nice",
       },
     ],
@@ -43,7 +43,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Elena Novikova — sites bilingues FR / RU à Nice",
     description: "Développeuse front-end, professeure de français, fondatrice de Voilon.",
-    images: ["/assets/me2.webp"],
+    images: ["/assets/elena-og.jpg"],
   },
   verification: {
     google: "fwpgdHLJA6PDcR0s7lWzJRlT6wNwANGNIrQHtwaTDr8",
