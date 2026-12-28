@@ -59,9 +59,9 @@ const Header = () => {
           <Image
             isZoomed
             isBlurred
-            className="w-full h-full object-cover"
+            className="w-full aspect-[4/5] object-cover rounded-[2rem] border border-white/20 shadow-2xl"
             alt={t("header.imageAlt")}
-            src="/assets/me2.webp"
+            src="/assets/elena-hero.webp"
           />
           <div className="absolute -bottom-4 left-4 z-20 rounded-full bg-black/70 backdrop-blur px-4 py-2 text-sm border border-white/20">
             <span className="inline-block w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse" />

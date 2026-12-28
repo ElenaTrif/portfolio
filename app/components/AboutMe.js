@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from "react";
-import { Card } from "@nextui-org/react";
+import { Card, Image } from "@nextui-org/react";
 import { useTranslation } from "react-i18next";
 import i18n from "i18next";
 import { SectionHeading } from "./Projects";
@@ -37,9 +37,17 @@ const AboutMe = () => {
           ))}
       </div>
 
-      <div className="mt-16 md:mt-24 rounded-3xl bg-gradient-to-r from-indigo-600/40 to-pink-600/40 border border-white/15 backdrop-blur p-6 sm:p-10">
-        <h3 className="text-2xl font-bold">{t("aboutme.principleTitle")}</h3>
-        <p className="text-lg lg:text-xl leading-relaxed mt-3 max-w-3xl">{t("aboutme.principle")}</p>
+      <div className="mt-16 md:mt-24 grid lg:grid-cols-[1fr_360px] gap-8 items-stretch">
+        <div className="rounded-3xl bg-gradient-to-r from-indigo-600/40 to-pink-600/40 border border-white/15 backdrop-blur p-6 sm:p-10 flex flex-col justify-center">
+          <h3 className="text-2xl font-bold">{t("aboutme.principleTitle")}</h3>
+          <p className="text-lg lg:text-xl leading-relaxed mt-3">{t("aboutme.principle")}</p>
+        </div>
+        <Image
+          isZoomed
+          src="/assets/elena-nice.webp"
+          alt={t("header.niceAlt")}
+          className="w-full h-full min-h-[320px] object-cover rounded-3xl border border-white/20"
+        />
       </div>
     </section>
   );
