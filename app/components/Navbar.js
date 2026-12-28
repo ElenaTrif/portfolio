@@ -31,9 +31,6 @@ const Navbar = () => {
     };
   }, []);
 
-  if (language === null) {
-    return null; // Ne pas rendre la navbar tant que la langue n'est pas déterminée
-  }
 
   const changeLanguage = (lang) => {
     console.time("LanguageChange"); // Démarre le chronométrage
@@ -109,10 +106,10 @@ const Navbar = () => {
               {t("navbar.portfolio")}
             </NextLink>
             <NextLink
-              href="#formation"
+              href="#services"
               className="text-xl md:text-lg text-gray-700 dark:text-gray-200 hover:underline"
             >
-              {t("navbar.formation")}
+              {t("navbar.services")}
             </NextLink>
             <NextLink
               href="#skills"
@@ -178,11 +175,11 @@ const Navbar = () => {
               {t("navbar.portfolio")}
             </NextLink>
             <NextLink
-              href="#formation"
+              href="#services"
               onClick={handleMenuItemClick}
               className="text-xl"
             >
-              {t("navbar.formation")}
+              {t("navbar.services")}
             </NextLink>
             <NextLink
               href="#skills"

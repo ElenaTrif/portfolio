@@ -1,26 +1,27 @@
 'use client';
 
-import React, { useState, useEffect } from "react";
-import { useTranslation } from "react-i18next"; // Importer le hook useTranslation
-import i18n from "i18next"; // Importer i18n pour changer la langue
+import React, { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 
 const Footer = () => {
-  const { t } = useTranslation(); // Initialiser la traduction
-  const [language, setLanguage] = useState(null); // État pour la langue
+  const { t } = useTranslation();
 
   useEffect(() => {
-    // Charger la langue depuis localStorage (ou définir une langue par défaut)
-    const savedLanguage = localStorage.getItem('language') || 'fr';
-    setLanguage(savedLanguage); // Mettre à jour l'état local
-    i18n.changeLanguage(savedLanguage); // Appliquer la langue dans i18n
-  }, []); // Cette effet se lance uniquement après le premier rendu côté client
-
-  // Afficher un fallback si la langue n'est pas encore définie
-  if (language === null) return null;
+    const savedLanguage = localStorage.getItem("language") || "fr";
+    i18n.changeLanguage(savedLanguage);
+  }, []);
 
   return (
-    <footer className="bg-black text-white py-4 px-8 text-center z-10">
-      <p>© 2024 NovikovaWeb. {t('footer.rightsReserved')}</p>
+    <footer className="relative z-10 bg-black/80 backdrop-blur text-white py-8 px-8 text-center">
+      <p className="font-bold">NovikovaWeb · Elena Novikova</p>
+      <p className="text-default-500 mt-1">{t("footer.made")}</p>
+      <p className="text-default-500 text-sm mt-3">
+        © {new Date().getFullYear()} NovikovaWeb. {t("footer.rightsReserved")}{" "}
+        <a href="https://voilon.vercel.app" target="_blank" rel="noopener noreferrer" className="underline decoration-pink-500 underline-offset-4">
+          Voilon ↗
+        </a>
+      </p>
     </footer>
   );
 };

@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# NovikovaWeb — Elena Novikova
 
-## Getting Started
+Portfolio bilingue (FR / RU) d'Elena Novikova, développeuse front-end et
+professeure de français à Nice. Sites bilingues français-russe et plateformes
+de cours — dont [Voilon](https://voilon.vercel.app), 170+ leçons de français
+en ligne, de A0 à C2.
 
-First, run the development server:
+**En ligne :** https://novikovaweb.vercel.app
+
+## Stack
+
+- Next.js 14 (App Router), React 18
+- NextUI + Tailwind CSS
+- i18next (français / russe, choix mémorisé dans le navigateur)
+- Déploiement Vercel
+
+## Lancer en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Puis ouvrir http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+- `app/i18n.js` — tous les textes FR et RU
+- `app/components/` — Header, Projects (Voilon en étude de cas), Services,
+  AboutMe, Skills, Formation, Contact
+- `public/assets/` — images et diplôme
 
-## Learn More
+## Contact
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- Email : novicovalena@yahoo.fr
+- Telegram : https://t.me/eletrifa
+- GitHub : https://github.com/ElenaTrif

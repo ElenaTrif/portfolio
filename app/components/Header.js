@@ -1,90 +1,91 @@
 'use client';
 
-import React, { useState, useEffect } from "react";
-import { Image } from "@nextui-org/react";
-import { title, subtitle } from "../tailwind-config";
+import React, { useEffect } from "react";
+import { Image, Chip } from "@nextui-org/react";
+import { title } from "../tailwind-config";
 import { Link } from "@nextui-org/link";
 import { button as buttonStyles } from "@nextui-org/theme";
-import { GithubIcon } from "./Icons";
 import { useTranslation } from "react-i18next";
 import i18n from "i18next";
 
 const Header = () => {
-  const { t } = useTranslation(); // Initialiser la traduction
-  const [language, setLanguage] = useState(null); // État pour la langue
+  const { t } = useTranslation();
 
   useEffect(() => {
-    // Charger la langue depuis localStorage ou définir une langue par défaut
     const savedLanguage = localStorage.getItem("language") || "fr";
-    setLanguage(savedLanguage);
     i18n.changeLanguage(savedLanguage);
   }, []);
 
-  // Afficher un fallback si la langue n'est pas encore définie
-  if (language === null) return null;
+  const stats = t("header.stats", { returnObjects: true });
 
   return (
-    <div className="md:w-full flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-10 py-8 lg:py-10">
-      {/* Première image */}
-      <div className="lg:w-1/2 flex justify-center items-center mb-4 lg:mb-0 w-full">
-        <Image
-          isZoomed
-          isBlurred
-          className="w-full sm:w-full md:w-[480px] lg:w-[480px] h-full object-cover"
-          alt={t("header.altFirstImage")} // Utilisation de la traduction
-          src="/assets/me2.webp"
-        />
+    <header className="pt-10 lg:pt-16">
+      <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
+        <div className="lg:w-[55%] text-center lg:text-left z-10">
+          <Chip
+            variant="shadow"
+            classNames={{
+              base: "bg-gradient-to-br from-indigo-500 to-pink-500 border-small border-white/50 shadow-pink-500/30 mb-6",
+              content: "drop-shadow shadow-black text-white text-xs sm:text-sm",
+            }}
+          >
+            {t("header.eyebrow")}
+          </Chip>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05]">
+            {t("header.title1")}
+            <span className={title({ color: "violet", size: "lg" })}>{t("header.title2")}</span>
+          </h1>
+          <p className="mt-6 text-lg lg:text-xl text-default-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            {t("header.subtitle")}
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-3 mt-8">
+            <Link
+              isExternal
+              href="https://voilon.vercel.app"
+              className={`${buttonStyles({ color: "primary", radius: "full", variant: "shadow", size: "lg" })} min-w-[220px]`}
+            >
+              {t("header.projectsButton")} ↗
+            </Link>
+            <Link
+              href="#contact"
+              className={`${buttonStyles({ variant: "bordered", radius: "full", size: "lg" })} border-primary-500 min-w-[220px]`}
+            >
+              {t("header.contactButton")}
+            </Link>
+          </div>
+        </div>
+
+        <div className="lg:w-[45%] w-full relative">
+          <Image
+            isZoomed
+            isBlurred
+            className="w-full h-full object-cover"
+            alt={t("header.imageAlt")}
+            src="/assets/me2.webp"
+          />
+          <div className="absolute -bottom-4 left-4 z-20 rounded-full bg-black/70 backdrop-blur px-4 py-2 text-sm border border-white/20">
+            <span className="inline-block w-2 h-2 rounded-full bg-green-400 mr-2 animate-pulse" />
+            Voilon · {t("header.badge")}
+          </div>
+        </div>
       </div>
 
-      {/* Texte principal */}
-      <div className="md:w-1/2 text-center z-10">
-        <h1 className={title()}>{t("header.title.part1")} </h1>
-        <h1 className={title({ color: "violet" })}>{t("header.title.part2")} </h1>
-        <h1 className={title()}>{t("header.title.part3")}</h1>
-        <h2 className={subtitle({ class: "mt-4" })}>
-          {t("header.subtitle")} {/* Traduction pour le sous-titre */}
-        </h2>
-
-        {/* Boutons */}
-        <div className="flex flex-col md:flex-row justify-center items-center gap-3 mt-6">
-  <Link
-    href="#portfolio"
-    className={`${buttonStyles({
-      color: "primary",
-      radius: "full",
-      variant: "shadow",
-      size: "lg",
-    })} min-w-[150px]`} // Ajout d'une largeur minimale
-  >
-    {t("header.projectsButton")}
-  </Link>
-  <Link
-    isExternal
-    className={`${buttonStyles({
-      variant: "bordered",
-      radius: "full",
-      size: "lg",
-    })} border-primary-500 min-w-[150px]`} // Même largeur minimale
-    href="https://github.com/ElenaTrif"
-  >
-    <GithubIcon size={20} />
-    GitHub
-  </Link>
-</div>
-
-      </div>
-
-      {/* Deuxième image */}
-      <div className="hidden lg:flex lg:w-1/2 justify-center items-center mb-4 lg:mb-0">
-        <Image
-          isZoomed
-          isBlurred
-          className="w-96 lg:w-[480px]"
-          alt={t("header.altSecondImage")} // Traduction pour la description de l'image
-          src="/assets/me5.webp"
-        />
-      </div>
-    </div>
+      <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16">
+        {Array.isArray(stats) &&
+          stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur px-5 py-4 text-center lg:text-left"
+            >
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="text-2xl lg:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-[#FF1CF7] to-[#b249f8]">
+                {stat.value}
+              </dd>
+              <dd className="text-sm text-default-500 mt-1">{stat.label}</dd>
+            </div>
+          ))}
+      </dl>
+    </header>
   );
 };
 
