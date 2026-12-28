@@ -5,6 +5,7 @@ import Image from "next/image";
 const siteUrl = "https://novikovaweb.vercel.app";
 
 export const metadata = {
+  icons: { icon: "/logo.svg", apple: "/logo.svg" },
   metadataBase: new URL(siteUrl),
   title: "Elena Novikova — sites bilingues FR / RU à Nice | NovikovaWeb",
   description:

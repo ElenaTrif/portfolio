@@ -62,7 +62,8 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <NextLink href="/" className="flex items-center gap-2">
-              <Avatar src="/logo8.webp" size="sm" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.svg" alt="NovikovaWeb" width={40} height={40} className="w-10 h-10 rounded-xl shadow-lg shadow-pink-500/30" />
               <span className="text-lg font-bold text-gray-900 dark:text-gray-100">
                 NovikovaWeb
               </span>
