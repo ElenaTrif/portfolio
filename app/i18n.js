@@ -18,7 +18,7 @@ const resources = {
         title1: "Je fais des sites pour les gens qui vivent ",
         title2: "entre deux langues.",
         subtitle:
-          "Développeuse front-end et professeure de français. Je sais ce que c'est d'arriver quelque part et de ne pas comprendre un formulaire, un menu, un bouton. Alors je construis des interfaces claires, en français et en russe, qu'on comprend du premier coup — même un dimanche soir, sur un téléphone, entre deux démarches.",
+          "Développeuse front-end et professeure de français. Je sais ce que c'est d'arriver quelque part et de ne pas comprendre un formulaire, un menu, un bouton. Alors je construis des interfaces claires, en français et en russe, qu'on comprend du premier coup.",
         projectsButton: "Voir Voilon, mon produit",
         contactButton: "Discuter d'un projet",
         imageAlt: "Elena Novikova à Londres, écharpe rouge, Big Ben et la Tamise derrière elle",
@@ -221,7 +221,7 @@ const resources = {
         title1: "Я делаю сайты для людей, которые живут ",
         title2: "между двумя языками.",
         subtitle:
-          "Фронтенд-разработчик и преподаватель французского. Я знаю, каково это — приехать в новую страну и не понимать формуляр, меню, кнопку. Поэтому я делаю понятные интерфейсы на французском и русском, в которых разбираются с первого раза — даже в воскресенье вечером, с телефона, между делами в администрации.",
+          "Фронтенд-разработчик и преподаватель французского. Я знаю, каково это — приехать в новую страну и не понимать формуляр, меню, кнопку. Поэтому я делаю понятные интерфейсы на французском и русском, в которых разбираются с первого раза.",
         projectsButton: "Посмотреть Voilon — мой продукт",
         contactButton: "Обсудить проект",
         imageAlt: "Елена Новикова в Лондоне, красный шарф, за спиной Биг-Бен и Темза",
