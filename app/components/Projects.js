@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Card, CardHeader, CardFooter, Image, Chip, Button } from "@nextui-org/react";
 import { button as buttonStyles } from "@nextui-org/theme";
 import { GithubIcon } from "./Icons";
@@ -27,6 +27,42 @@ const Projects = () => {
   }, []);
 
   const items = t("projects.items", { returnObjects: true });
+
+  const covers = {
+    Kasa: "/assets/projets/kasa.webp",
+    "Argent Bank": "/assets/projets/bank-tree.webp",
+    "Sophie Bluel": "/assets/projets/sophie-bluel.webp",
+    "Nina Carducci": "/assets/projets/nina.webp",
+    OhMyFood: "/assets/projets/ohmyfood.webp",
+    "Print It": "/assets/projets/colors.webp",
+  };
+
+  const [speaking, setSpeaking] = useState(false);
+  const timerRef = useRef(null);
+
+  const toggleListen = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const phrase = t("projects.voilonMockFr");
+    const utterance = new SpeechSynthesisUtterance(phrase);
+    utterance.lang = "fr-FR";
+    utterance.rate = 0.92;
+    const voice = window.speechSynthesis
+      .getVoices()
+      .find((v) => v.lang && v.lang.toLowerCase().startsWith("fr"));
+    if (voice) utterance.voice = voice;
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+    setSpeaking(true);
+    window.speechSynthesis.speak(utterance);
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setSpeaking(false), 12000);
+  };
 
   return (
     <section className="mt-24" id="portfolio">
@@ -90,9 +126,14 @@ const Projects = () => {
                 💡 {t("projects.voilonMockWhy")}
               </div>
               <div className="flex items-center gap-3 mt-6">
-                <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FF1CF7] to-[#b249f8] text-white px-5 py-2 font-semibold">
-                  🔊 {t("projects.voilonMockListen")}
-                </span>
+                <button
+                  type="button"
+                  onClick={toggleListen}
+                  aria-pressed={speaking}
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FF1CF7] to-[#b249f8] text-white px-5 py-2 font-semibold hover:opacity-90 active:scale-95 transition"
+                >
+                  {speaking ? "⏹" : "🔊"} {t("projects.voilonMockListen")}
+                </button>
                 <span className="text-sm text-default-500">170+ · A0 → C2 · FR / RU</span>
               </div>
             </div>
@@ -147,7 +188,18 @@ const Projects = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
         {Array.isArray(items) &&
           items.map((project) => (
-            <Card key={project.title} className="border border-white/10 bg-white/5 backdrop-blur p-6 hover:border-pink-500/40 transition-colors">
+            <Card key={project.title} className="border border-white/10 bg-white/5 backdrop-blur overflow-hidden hover:border-pink-500/40 transition-colors">
+              {covers[project.title] && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={covers[project.title]}
+                  alt={project.title}
+                  loading="lazy"
+                  className="block w-full object-cover"
+                  style={{ aspectRatio: "16 / 10", height: "auto" }}
+                />
+              )}
+              <div className="p-6 flex flex-col flex-grow">
               <div className="flex items-start justify-between gap-3">
                 <h4 className="font-bold text-xl">{project.title}</h4>
                 <Chip size="sm" variant="bordered">{t("projects.formationBadge")}</Chip>
@@ -173,6 +225,7 @@ const Projects = () => {
                     {t("projects.demoSite")} ↗
                   </a>
                 )}
+              </div>
               </div>
             </Card>
           ))}
